@@ -13,13 +13,18 @@ const atLeast = (version: string, min: string) => {
   return true;
 };
 
-// Checks the published manifest, not the loaded copy: the nx build removes
-// this package's node_modules, so tests resolve the workspace root versions.
+// The manifest decides what integrators install; the loaded copy is what
+// restCall below actually runs against.
 describe('http dependencies', () => {
   const { dependencies } = require('../../../package.json');
 
   it.each(Object.entries(PATCHED))('declares a patched %s', (name, min) => {
     expect(atLeast(dependencies[name], min)).toBe(true);
+  });
+
+  it.each(Object.keys(PATCHED))('loads the declared %s', (name) => {
+    const { version } = require(`${name}/package.json`);
+    expect(version).toBe(dependencies[name]);
   });
 });
 
