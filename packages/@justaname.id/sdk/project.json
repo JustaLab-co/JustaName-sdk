@@ -101,6 +101,19 @@
       "options": {
         "command": "npx rjp ./packages/@justaname.id/sdk/dist/package.json $PACKAGE_NAME $VERSION"
       }
+    },
+    "test": {
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/jest.preset.js",
+        {
+          "externalDependencies": ["jest"]
+        },
+        {
+          "env": "SDK_LIVE_TESTS"
+        }
+      ]
     }
   },
   "tags": []
