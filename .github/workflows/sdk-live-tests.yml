@@ -1,0 +1,19 @@
+name: SDK live tests
+on:
+  workflow_dispatch:
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: yarn install
+      - name: Run SDK live suites
+        env:
+          SDK_LIVE_TESTS: 'true'
+          SDK_JUSTANAME_TEST_API_KEY: ${{ secrets.SDK_JUSTANAME_TEST_API_KEY }}
+          SDK_SEPOLIA_PROVIDER_URL: ${{ secrets.SDK_SEPOLIA_PROVIDER_URL }}
+          SDK_MAINNET_PROVIDER_URL: ${{ secrets.SDK_MAINNET_PROVIDER_URL }}
+          SDK_ENS_DOMAIN: ${{ secrets.SDK_ENS_DOMAIN }}
+          SDK_CHAIN_ID: ${{ secrets.SDK_CHAIN_ID }}
+          SDK_JUSTANAME_DEV: ${{ secrets.SDK_JUSTANAME_DEV }}
+        run: npx nx test @justaname.id/sdk --configuration=ci --skip-nx-cache

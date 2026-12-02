@@ -1,6 +1,7 @@
 import { JustaName } from '../../lib/justaname';
 import { configureEnv } from '../helpers/configureEnv';
 import { initializeJustaName } from '../helpers/initializeJustaName';
+import { liveTestsEnabled } from '../helpers/liveTests';
 import {
   generatePrivateKey,
   privateKeyToAccount,
@@ -31,14 +32,9 @@ const ENS_DOMAIN = process.env['SDK_ENS_DOMAIN'] as string;
 const SEPOLIA_PROVIDER_URL = process.env['SDK_SEPOLIA_PROVIDER_URL'] as string;
 const MAINNET_PROVIDER_URL = process.env['SDK_MAINNET_PROVIDER_URL'] as string;
 
-// Integration tests require live env vars (API key, provider URLs, ENS
-// domain). Skip the entire suite cleanly when not configured.
-const INTEGRATION_ENABLED = Boolean(
-  validApiKey && ENS_DOMAIN && SEPOLIA_PROVIDER_URL && MAINNET_PROVIDER_URL
-);
-const describeIntegration = INTEGRATION_ENABLED ? describe : describe.skip;
+const itLive = liveTestsEnabled(process.env) ? it : it.skip;
 
-describeIntegration('justaname', () => {
+describe('justaname', () => {
   let justaname: JustaName;
 
   beforeAll(async () => {
@@ -102,7 +98,7 @@ describeIntegration('justaname', () => {
     expect(difference).toBe(1000 * 60 * 60 * 24);
   });
 
-  it('should add a subname', async () => {
+  itLive('should add a subname', async () => {
     const challenge = await justaname.siwe.requestChallenge({
       address: subnameSigner.address,
       chainId: CHAIN_ID,
@@ -125,7 +121,7 @@ describeIntegration('justaname', () => {
     expect(response).toBeDefined();
   });
 
-  it('should add a subname without signature if overrideSignatureCheck is enabled', async () => {
+  itLive('should add a subname without signature if overrideSignatureCheck is enabled', async () => {
     const subnameToBeAdded2 = Math.random().toString(36).substring(7);
 
     const response = await justaname.subnames.addSubname({
@@ -143,7 +139,7 @@ describeIntegration('justaname', () => {
     expect(response).toBeDefined();
   });
 
-  it('should check if subname2 is available', async () => {
+  itLive('should check if subname2 is available', async () => {
     const response = await justaname.subnames.isSubnameAvailable({
       subname: subnameToBeAdded + '2' + '.' + ENS_DOMAIN,
       chainId: CHAIN_ID,
@@ -152,7 +148,7 @@ describeIntegration('justaname', () => {
     expect(response.isAvailable).toBeTruthy();
   });
 
-  it('should add a subname2 with text and addresses and contentHash', async () => {
+  itLive('should add a subname2 with text and addresses and contentHash', async () => {
     const subnameToBeAdded2 = subnameToBeAdded + '2';
     const challenge = await justaname.siwe.requestChallenge({
       address: subnameSigner.address,
@@ -246,7 +242,7 @@ describeIntegration('justaname', () => {
     );
   });
 
-  it('should get the two subnames for this address', async () => {
+  itLive('should get the two subnames for this address', async () => {
     const subnameOne = await justaname.subnames.getSubname({
       subname: subnameToBeAdded + '.' + ENS_DOMAIN,
       chainId: CHAIN_ID,
@@ -269,7 +265,7 @@ describeIntegration('justaname', () => {
     ).toEqual([subnameOne, subnameTwo].sort());
   });
 
-  it('should update a subname', async () => {
+  itLive('should update a subname', async () => {
     const challenge = await justaname.siwe.requestChallenge({
       address: subnameSigner.address,
       chainId: CHAIN_ID,
@@ -300,7 +296,7 @@ describeIntegration('justaname', () => {
     expect(response).toBeDefined();
   });
 
-  it('should throw an error if contentHash is invalid', async () => {
+  itLive('should throw an error if contentHash is invalid', async () => {
     const challenge = await justaname.siwe.requestChallenge({
       address: subnameSigner.address,
       chainId: CHAIN_ID,
@@ -327,7 +323,7 @@ describeIntegration('justaname', () => {
     }
   });
 
-  it('should be able to add contentHash', async () => {
+  itLive('should be able to add contentHash', async () => {
     const records = await justaname.subnames.getRecords({
       ens: subnameToBeAdded + '.' + ENS_DOMAIN,
       chainId: CHAIN_ID,
@@ -371,7 +367,7 @@ describeIntegration('justaname', () => {
     });
   });
 
-  it('should remove test if value is empty', async () => {
+  itLive('should remove test if value is empty', async () => {
     const challenge = await justaname.siwe.requestChallenge({
       address: subnameSigner.address,
       chainId: CHAIN_ID,
@@ -401,7 +397,7 @@ describeIntegration('justaname', () => {
     expect(response).toBeDefined();
   });
 
-  it('should verify a challenge', async () => {
+  itLive('should verify a challenge', async () => {
     const challenge = justaname.signIn.requestSignIn({
       address: subnameSigner.address,
       ens: subnameToBeAdded + '.' + ENS_DOMAIN,
@@ -417,7 +413,7 @@ describeIntegration('justaname', () => {
     expect(response).toBeDefined();
   });
 
-  it('should be remove contentHash', async () => {
+  itLive('should be remove contentHash', async () => {
     const records = await justaname.subnames.getRecords({
       ens: subnameToBeAdded + '.' + ENS_DOMAIN,
       chainId: CHAIN_ID,
@@ -460,7 +456,7 @@ describeIntegration('justaname', () => {
   });
 
 
-  it('should get all subnames', async () => {
+  itLive('should get all subnames', async () => {
     const subnames = await justaname.subnames.getSubnamesByAddress({
       address: subnameSigner.address,
       chainId: CHAIN_ID,
@@ -469,7 +465,7 @@ describeIntegration('justaname', () => {
     expect(subnames.subnames.length).toBeGreaterThanOrEqual(2);
   });
 
-  it('should get all subnames by ens domain', async () => {
+  itLive('should get all subnames by ens domain', async () => {
     const subnames = await justaname.subnames.getSubnamesByEnsDomain({
       ensDomain: ENS_DOMAIN,
     });
@@ -483,7 +479,7 @@ describeIntegration('justaname', () => {
     expect(registeredSubnames.length).toBe(2);
   });
 
-  it('should revoke subname', async () => {
+  itLive('should revoke subname', async () => {
     const records = await justaname.subnames.getRecords({
       ens: subnameToBeAdded + '.' + ENS_DOMAIN,
       chainId: CHAIN_ID,
@@ -513,7 +509,7 @@ describeIntegration('justaname', () => {
     expect(rest).toEqual(records);
   });
 
-  it('should revoke subname2', async () => {
+  itLive('should revoke subname2', async () => {
     const challenge = await justaname.siwe.requestChallenge({
       address: subnameSigner.address,
       chainId: CHAIN_ID,
