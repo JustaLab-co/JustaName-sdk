@@ -8,6 +8,7 @@ import SignIn from '../../../lib/features/sign-in';
 import { OffchainResolvers } from '../../../lib/features';
 import { configureEnv } from '../../helpers/configureEnv';
 import { initializeJustaName } from '../../helpers/initializeJustaName';
+import { liveTestsEnabled } from '../../helpers/liveTests';
 import { JustaName } from '../../../lib/justaname';
 import { ChainId } from '../../../lib/types';
 
@@ -38,14 +39,9 @@ const JUSTANAME_ENV = process.env['SDK_JUSTANAME_DEV'] === 'true';
 const SEPOLIA_PROVIDER_URL = process.env['SDK_SEPOLIA_PROVIDER_URL'] as string;
 const MAINNET_PROVIDER_URL = process.env['SDK_MAINNET_PROVIDER_URL'] as string;
 
-// Integration tests require a live API key + provider URLs. Skip cleanly
-// when env is not configured so unit-level assertions can still run.
-const INTEGRATION_ENABLED = Boolean(
-  validApiKey && SEPOLIA_PROVIDER_URL && MAINNET_PROVIDER_URL
-);
-const describeIntegration = INTEGRATION_ENABLED ? describe : describe.skip;
+const itLive = liveTestsEnabled(process.env) ? it : it.skip;
 
-describeIntegration('SignIn', () => {
+describe('SignIn', () => {
   let signIn: SignIn;
   let justaname: JustaName;
 
@@ -75,7 +71,7 @@ describeIntegration('SignIn', () => {
     });
   });
 
-  it('should add a subname', async () => {
+  itLive('should add a subname', async () => {
     const challenge = await justaname.siwe.requestChallenge({
       address: subnameSigner.address,
     });
@@ -117,7 +113,7 @@ describeIntegration('SignIn', () => {
     expect(response).toBeTruthy();
   });
 
-  it('should verify a signature', async () => {
+  itLive('should verify a signature', async () => {
     const message = signIn.requestSignIn({
       address: subnameSigner.address,
       ens: subnameToBeAdded + '.' + ENS_DOMAIN,
@@ -127,7 +123,7 @@ describeIntegration('SignIn', () => {
     expect(response.success).toBeTruthy();
   }, 60000);
 
-  it('should fail to verify an invalid signature', async () => {
+  itLive('should fail to verify an invalid signature', async () => {
     const message = signIn.requestSignIn({
       address: invalidSigner.address,
       ens: subnameToBeAdded + '.' + ENS_DOMAIN,
@@ -144,7 +140,7 @@ describeIntegration('SignIn', () => {
     throw new Error('Should have thrown an error');
   });
 
-  it('should return true if JustaName resolver is Configured', async () => {
+  itLive('should return true if JustaName resolver is Configured', async () => {
     const message = signIn.requestSignIn({
       address: subnameSigner.address,
       ens: subnameToBeAdded + '.' + ENS_DOMAIN,
@@ -154,7 +150,7 @@ describeIntegration('SignIn', () => {
     expect(response.isJustaName).toBeTruthy();
   }, 60000);
 
-  it('should revoke subname', async () => {
+  itLive('should revoke subname', async () => {
     const challenge = await justaname.siwe.requestChallenge({
       address: subnameSigner.address,
     });
