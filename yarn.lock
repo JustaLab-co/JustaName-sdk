@@ -4478,7 +4478,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@justaname.id/sdk@npm:0.3.1, @justaname.id/sdk@workspace:packages/@justaname.id/sdk":
+"@justaname.id/sdk@npm:0.3.1, @justaname.id/sdk@npm:^0.3.0, @justaname.id/sdk@workspace:packages/@justaname.id/sdk":
   version: 0.0.0-use.local
   resolution: "@justaname.id/sdk@workspace:packages/@justaname.id/sdk"
   dependencies:
@@ -4594,7 +4594,7 @@ __metadata:
     "@ensdomains/address-encoder": "npm:1.1.2"
     "@hookform/resolvers": "npm:3.9.0"
     "@justaname.id/react": "npm:0.4.0"
-    "@justaname.id/sdk": "npm:0.3.1"
+    "@justaname.id/sdk": "npm:^0.3.0"
     "@justweb3/ui": "npm:0.1.0"
     clsx: "npm:1.2.1"
     cropperjs: "npm:1.6.2"
