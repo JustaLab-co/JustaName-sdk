@@ -12,3 +12,13 @@ export const liveTestsEnabled = (
 ): boolean =>
   env['SDK_LIVE_TESTS'] === 'true' &&
   REQUIRED_ENV.every((key) => Boolean(env[key]));
+
+// With SDK_LIVE_TESTS=true a missing key would skip every live test and the run
+// would still pass, so the live specs call this at load and fail instead.
+export const checkLiveEnv = (env: Record<string, string | undefined>): void => {
+  if (env['SDK_LIVE_TESTS'] !== 'true') return;
+  const missing = REQUIRED_ENV.filter((key) => !env[key]);
+  if (missing.length > 0) {
+    throw new Error(`SDK_LIVE_TESTS=true but missing ${missing.join(', ')}`);
+  }
+};

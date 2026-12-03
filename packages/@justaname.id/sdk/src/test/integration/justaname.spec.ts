@@ -1,7 +1,7 @@
 import { JustaName } from '../../lib/justaname';
 import { configureEnv } from '../helpers/configureEnv';
 import { initializeJustaName } from '../helpers/initializeJustaName';
-import { liveTestsEnabled } from '../helpers/liveTests';
+import { checkLiveEnv, liveTestsEnabled } from '../helpers/liveTests';
 import {
   generatePrivateKey,
   privateKeyToAccount,
@@ -32,6 +32,7 @@ const ENS_DOMAIN = process.env['SDK_ENS_DOMAIN'] as string;
 const SEPOLIA_PROVIDER_URL = process.env['SDK_SEPOLIA_PROVIDER_URL'] as string;
 const MAINNET_PROVIDER_URL = process.env['SDK_MAINNET_PROVIDER_URL'] as string;
 
+checkLiveEnv(process.env);
 const itLive = liveTestsEnabled(process.env) ? it : it.skip;
 
 describe('justaname', () => {

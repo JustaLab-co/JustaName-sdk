@@ -1,4 +1,4 @@
-import { liveTestsEnabled } from './liveTests';
+import { checkLiveEnv, liveTestsEnabled } from './liveTests';
 
 const configured = {
   SDK_JUSTANAME_TEST_API_KEY: 'key',
@@ -32,6 +32,37 @@ describe('liveTestsEnabled', () => {
   it('turns on when opted in with the live env configured', () => {
     expect(liveTestsEnabled({ ...configured, SDK_LIVE_TESTS: 'true' })).toBe(
       true
+    );
+  });
+});
+
+describe('checkLiveEnv', () => {
+  it('passes when the live env is configured and opted in', () => {
+    expect(() =>
+      checkLiveEnv({ ...configured, SDK_LIVE_TESTS: 'true' })
+    ).not.toThrow();
+  });
+
+  it.each(['false', '', undefined])(
+    'passes with no live env when SDK_LIVE_TESTS is %p',
+    (flag) => {
+      expect(() => checkLiveEnv({ SDK_LIVE_TESTS: flag })).not.toThrow();
+    }
+  );
+
+  it.each(Object.keys(configured))(
+    'throws naming %s when opted in without it',
+    (missing) => {
+      const env = { ...configured, SDK_LIVE_TESTS: 'true', [missing]: '' };
+      expect(() => checkLiveEnv(env)).toThrow(
+        `SDK_LIVE_TESTS=true but missing ${missing}`
+      );
+    }
+  );
+
+  it('names every missing key', () => {
+    expect(() => checkLiveEnv({ SDK_LIVE_TESTS: 'true' })).toThrow(
+      'SDK_LIVE_TESTS=true but missing SDK_JUSTANAME_TEST_API_KEY, SDK_ENS_DOMAIN, SDK_SEPOLIA_PROVIDER_URL, SDK_MAINNET_PROVIDER_URL'
     );
   });
 });
