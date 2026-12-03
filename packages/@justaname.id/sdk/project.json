@@ -98,22 +98,6 @@
       "options": {
         "command": "npx rjp ./packages/@justaname.id/sdk/dist/package.json $PACKAGE_NAME $VERSION"
       }
-    },
-    "test": {
-      "inputs": [
-        "default",
-        "^default",
-        "{workspaceRoot}/jest.preset.js",
-        {
-          "externalDependencies": ["jest"]
-        },
-        {
-          "env": "SDK_LIVE_TESTS"
-        },
-        {
-          "runtime": "node -e \"const fs = require('fs'); const f = 'packages/@justaname.id/sdk/.env'; fs.existsSync(f) && process.stdout.write(require('dotenv').parse(fs.readFileSync(f)).SDK_LIVE_TESTS ?? '')\""
-        }
-      ]
     }
   },
   "tags": []

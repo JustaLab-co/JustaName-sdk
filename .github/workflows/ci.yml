@@ -31,11 +31,9 @@ jobs:
       - run: rm -rf node_modules/.cache/rollup-plugin-typescript2
       - name: Run Tests
         env:
-          SDK_JUSTANAME_TEST_API_KEY: ${{ secrets.SDK_JUSTANAME_TEST_API_KEY }}
           SDK_MAPP_PRIVATE_KEY: ${{ secrets.SDK_MAPP_PRIVATE_KEY }}
           SDK_SEPOLIA_PROVIDER_URL: ${{ secrets.SDK_SEPOLIA_PROVIDER_URL }}
           SDK_MAINNET_PROVIDER_URL: ${{ secrets.SDK_MAINNET_PROVIDER_URL }}
-          SDK_ENS_DOMAIN: ${{ secrets.SDK_ENS_DOMAIN }}
           SDK_MAPP: ${{ secrets.SDK_MAPP }}
           SDK_CHAIN_ID: ${{ secrets.SDK_CHAIN_ID }}
           SDK_JUSTANAME_DEV: ${{ secrets.SDK_JUSTANAME_DEV }}
