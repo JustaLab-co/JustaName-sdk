@@ -2,8 +2,7 @@
   "name": "@justaname.id/siwens",
   "version": "0.1.0",
   "dependencies": {
-    "@stablelib/random": "^1.0.2",
-    "punycode": "^2.3.1"
+    "@stablelib/random": "^1.0.2"
   },
   "peerDependencies": {
     "viem": "^2.48.0"
@@ -29,6 +28,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/JustaName-id/JustaName-sdk"
+    "url": "https://github.com/JustaLab-co/JustaName-sdk"
   }
 }

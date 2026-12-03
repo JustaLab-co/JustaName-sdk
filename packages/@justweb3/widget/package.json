@@ -5,7 +5,7 @@
     "@ensdomains/address-encoder": "1.1.2",
     "@hookform/resolvers": "3.9.0",
     "@justaname.id/react": "0.4.0",
-    "@justaname.id/sdk": "0.3.0",
+    "@justaname.id/sdk": "0.3.1",
     "@justweb3/ui": "0.1.0",
     "clsx": "1.2.1",
     "cropperjs": "1.6.2",
@@ -13,7 +13,7 @@
     "yup": "0.32.11"
   },
   "peerDependencies": {
-    "react": "17",
+    "react": "18.3.1",
     "viem": "2.x",
     "wagmi": "2.x"
   },
@@ -30,6 +30,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/JustaName-id/JustaName-sdk"
+    "url": "https://github.com/JustaLab-co/JustaName-sdk"
   }
 }

@@ -17,7 +17,7 @@
     "react-hook-form": "7.53.0"
   },
   "peerDependencies": {
-    "react": "17"
+    "react": "18.3.1"
   },
   "exports": {
     "./package.json": "./dist/package.json",
@@ -33,6 +33,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/JustaName-id/JustaName-sdk"
+    "url": "https://github.com/JustaLab-co/JustaName-sdk"
   }
 }

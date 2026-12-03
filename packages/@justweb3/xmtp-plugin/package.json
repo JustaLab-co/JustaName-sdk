@@ -4,15 +4,14 @@
   "dependencies": {
     "@radix-ui/react-slider": "1.2.1",
     "@xmtp/browser-sdk": "2.0.12",
-    "@xmtp/content-type-group-updated": "2.0.2",
-    "@xmtp/content-type-primitives": "2.0.2",
     "@xmtp/content-type-reaction": "2.0.2",
     "@xmtp/content-type-read-receipt": "2.0.2",
     "@xmtp/content-type-remote-attachment": "2.0.2",
     "@xmtp/content-type-reply": "2.0.2",
     "@xmtp/content-type-text": "2.0.2",
     "react-media-recorder-2": "1.6.23",
-    "react-timer-hook": "3.0.8"
+    "react-timer-hook": "3.0.8",
+    "lodash": "4.17.21"
   },
   "peerDependencies": {
     "@justweb3/widget": ">=0.0.95",
@@ -33,6 +32,6 @@
   "types": "./dist/index.esm.d.ts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JustaName-id/JustaName-sdk"
+    "url": "https://github.com/JustaLab-co/JustaName-sdk"
   }
 }
