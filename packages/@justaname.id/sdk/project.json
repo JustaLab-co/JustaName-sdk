@@ -109,6 +109,9 @@
         },
         {
           "env": "SDK_LIVE_TESTS"
+        },
+        {
+          "runtime": "grep -s ^SDK_LIVE_TESTS= packages/@justaname.id/sdk/.env || true"
         }
       ]
     }
