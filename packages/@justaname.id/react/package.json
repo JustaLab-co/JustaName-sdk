@@ -1,9 +1,9 @@
 {
   "name": "@justaname.id/react",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "dependencies": {
     "@ensdomains/ensjs": "4.0.2",
-    "@justaname.id/sdk": "0.3.1",
+    "@justaname.id/sdk": "0.3.2",
     "axios": "1.6.0",
     "qs": "6.12.0"
   },

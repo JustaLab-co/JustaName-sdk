@@ -1,3 +1,20 @@
+## 0.4.1 (2026-12-03)
+
+
+### 🩹 Fixes
+
+- point package repository urls to JustaLab-co org ([1fa80813](https://github.com/JustaLab-co/JustaName-sdk/commit/1fa80813))
+
+
+### 🧱 Updated Dependencies
+
+- Updated @justaname.id/sdk to 0.3.2
+
+
+### ❤️  Thank You
+
+- Mariano Aguero @mariano-aguero
+
 ## 0.4.0 (2026-07-03)
 
 

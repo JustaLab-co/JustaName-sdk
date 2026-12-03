@@ -4461,12 +4461,29 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@justaname.id/react@npm:0.4.0, @justaname.id/react@workspace:packages/@justaname.id/react":
+"@justaname.id/react@npm:0.4.0":
+  version: 0.4.0
+  resolution: "@justaname.id/react@npm:0.4.0"
+  dependencies:
+    "@ensdomains/ensjs": "npm:4.0.2"
+    "@justaname.id/sdk": "npm:0.3.0"
+    axios: "npm:1.6.0"
+    qs: "npm:6.12.0"
+  peerDependencies:
+    "@tanstack/react-query": ^5.x
+    react: ">=17"
+    viem: ^2.48.0
+    wagmi: 2.x
+  checksum: 10c0/5e8d0052119c5ddf3d9fe3594a8d0b4b3ee0a72cdcff97b0b3cc2fc8db278b7309fd8657f9195501175e0cd275c91dcc2d2099df392bf64ad1dcdc8d3fc9d99b
+  languageName: node
+  linkType: hard
+
+"@justaname.id/react@workspace:packages/@justaname.id/react":
   version: 0.0.0-use.local
   resolution: "@justaname.id/react@workspace:packages/@justaname.id/react"
   dependencies:
     "@ensdomains/ensjs": "npm:4.0.2"
-    "@justaname.id/sdk": "npm:0.3.1"
+    "@justaname.id/sdk": "npm:0.3.2"
     axios: "npm:1.6.0"
     jest: "npm:^29.4.1"
     qs: "npm:6.12.0"
@@ -4478,11 +4495,24 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@justaname.id/sdk@npm:0.3.1, @justaname.id/sdk@npm:^0.3.0, @justaname.id/sdk@workspace:packages/@justaname.id/sdk":
+"@justaname.id/sdk@npm:0.3.0":
+  version: 0.3.0
+  resolution: "@justaname.id/sdk@npm:0.3.0"
+  dependencies:
+    "@justaname.id/siwens": "npm:0.1.0"
+    axios: "npm:1.6.0"
+    qs: "npm:6.12.0"
+  peerDependencies:
+    viem: ^2.48.0
+  checksum: 10c0/62f3848c6a6227b63a80b6dcfa85085c25a4751f3c01dd910d136515da1bbbaabb19e4b8f5162300addc3208b1c853841cf67aceb148eb0d08a127be802c39f9
+  languageName: node
+  linkType: hard
+
+"@justaname.id/sdk@npm:0.3.2, @justaname.id/sdk@npm:^0.3.0, @justaname.id/sdk@workspace:packages/@justaname.id/sdk":
   version: 0.0.0-use.local
   resolution: "@justaname.id/sdk@workspace:packages/@justaname.id/sdk"
   dependencies:
-    "@justaname.id/siwens": "npm:0.1.0"
+    "@justaname.id/siwens": "npm:0.1.1"
     axios: "npm:1.20.0"
     jest: "npm:^29.4.1"
     qs: "npm:6.16.1"
@@ -4491,7 +4521,19 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@justaname.id/siwens@npm:0.1.0, @justaname.id/siwens@workspace:packages/@justaname.id/siwens":
+"@justaname.id/siwens@npm:0.1.0":
+  version: 0.1.0
+  resolution: "@justaname.id/siwens@npm:0.1.0"
+  dependencies:
+    "@stablelib/random": "npm:^1.0.2"
+    punycode: "npm:^2.3.1"
+  peerDependencies:
+    viem: ^2.48.0
+  checksum: 10c0/0d459268353c0fa9aecba5e516bcf7d17a53dc54890d4a9928427de5216e60b8e5e0faf8f0c0d5fe368111f1710d009b9bf56927adbdeb9827f3934911269ae9
+  languageName: node
+  linkType: hard
+
+"@justaname.id/siwens@npm:0.1.1, @justaname.id/siwens@workspace:packages/@justaname.id/siwens":
   version: 0.0.0-use.local
   resolution: "@justaname.id/siwens@workspace:packages/@justaname.id/siwens"
   dependencies:

@@ -1,3 +1,17 @@
+## 0.1.1 (2026-12-03)
+
+
+### 🩹 Fixes
+
+- point package repository urls to JustaLab-co org ([1fa80813](https://github.com/JustaLab-co/JustaName-sdk/commit/1fa80813))
+
+- **siwens:** restore punycode dependency used by siwens ([d61dbbdc](https://github.com/JustaLab-co/JustaName-sdk/commit/d61dbbdc))
+
+
+### ❤️  Thank You
+
+- Mariano Aguero @mariano-aguero
+
 ## 0.1.0 (2026-07-03)
 
 
