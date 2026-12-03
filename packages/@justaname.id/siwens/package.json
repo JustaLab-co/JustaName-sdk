@@ -2,7 +2,8 @@
   "name": "@justaname.id/siwens",
   "version": "0.1.0",
   "dependencies": {
-    "@stablelib/random": "^1.0.2"
+    "@stablelib/random": "^1.0.2",
+    "punycode": "^2.3.1"
   },
   "peerDependencies": {
     "viem": "^2.48.0"

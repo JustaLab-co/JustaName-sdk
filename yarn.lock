@@ -4496,6 +4496,7 @@ __metadata:
   resolution: "@justaname.id/siwens@workspace:packages/@justaname.id/siwens"
   dependencies:
     "@stablelib/random": "npm:^1.0.2"
+    punycode: "npm:^2.3.1"
   peerDependencies:
     viem: ^2.48.0
   languageName: unknown
