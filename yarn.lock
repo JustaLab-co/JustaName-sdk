@@ -4583,7 +4583,7 @@ __metadata:
     input-otp: "npm:1.2.4"
     react-hook-form: "npm:7.53.0"
   peerDependencies:
-    react: ">=17"
+    react: ^18
   languageName: unknown
   linkType: soft
 
@@ -4601,7 +4601,7 @@ __metadata:
     lodash: "npm:4.17.21"
     yup: "npm:0.32.11"
   peerDependencies:
-    react: ">=17"
+    react: ^18
     viem: 2.x
     wagmi: 2.x
   languageName: unknown
