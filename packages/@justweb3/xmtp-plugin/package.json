@@ -9,9 +9,9 @@
     "@xmtp/content-type-remote-attachment": "2.0.2",
     "@xmtp/content-type-reply": "2.0.2",
     "@xmtp/content-type-text": "2.0.2",
+    "lodash": "4.17.21",
     "react-media-recorder-2": "1.6.23",
-    "react-timer-hook": "3.0.8",
-    "lodash": "4.17.21"
+    "react-timer-hook": "3.0.8"
   },
   "peerDependencies": {
     "@justweb3/widget": ">=0.0.95",
