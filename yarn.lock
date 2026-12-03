@@ -4478,20 +4478,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@justaname.id/sdk@npm:0.3.0":
-  version: 0.3.0
-  resolution: "@justaname.id/sdk@npm:0.3.0"
-  dependencies:
-    "@justaname.id/siwens": "npm:0.1.0"
-    axios: "npm:1.6.0"
-    qs: "npm:6.12.0"
-  peerDependencies:
-    viem: ^2.48.0
-  checksum: 10c0/62f3848c6a6227b63a80b6dcfa85085c25a4751f3c01dd910d136515da1bbbaabb19e4b8f5162300addc3208b1c853841cf67aceb148eb0d08a127be802c39f9
-  languageName: node
-  linkType: hard
-
-"@justaname.id/sdk@npm:0.3.1, @justaname.id/sdk@workspace:packages/@justaname.id/sdk":
+"@justaname.id/sdk@npm:0.3.1, @justaname.id/sdk@npm:^0.3.0, @justaname.id/sdk@workspace:packages/@justaname.id/sdk":
   version: 0.0.0-use.local
   resolution: "@justaname.id/sdk@workspace:packages/@justaname.id/sdk"
   dependencies:
@@ -4535,7 +4522,6 @@ __metadata:
   resolution: "@justweb3/dentity-plugin@workspace:packages/@justweb3/dentity-plugin"
   dependencies:
     "@dentity/ens-client": "npm:^1.0.0"
-    axios: "npm:1.6.0"
   peerDependencies:
     "@justweb3/widget": ">=0.0.0"
     "@tanstack/react-query": ^5.x
@@ -4597,7 +4583,7 @@ __metadata:
     input-otp: "npm:1.2.4"
     react-hook-form: "npm:7.53.0"
   peerDependencies:
-    react: 17
+    react: ^18
   languageName: unknown
   linkType: soft
 
@@ -4608,14 +4594,14 @@ __metadata:
     "@ensdomains/address-encoder": "npm:1.1.2"
     "@hookform/resolvers": "npm:3.9.0"
     "@justaname.id/react": "npm:0.4.0"
-    "@justaname.id/sdk": "npm:0.3.0"
+    "@justaname.id/sdk": "npm:^0.3.0"
     "@justweb3/ui": "npm:0.1.0"
     clsx: "npm:1.2.1"
     cropperjs: "npm:1.6.2"
     lodash: "npm:4.17.21"
     yup: "npm:0.32.11"
   peerDependencies:
-    react: 17
+    react: ^18
     viem: 2.x
     wagmi: 2.x
   languageName: unknown
@@ -4627,13 +4613,12 @@ __metadata:
   dependencies:
     "@radix-ui/react-slider": "npm:1.2.1"
     "@xmtp/browser-sdk": "npm:2.0.12"
-    "@xmtp/content-type-group-updated": "npm:2.0.2"
-    "@xmtp/content-type-primitives": "npm:2.0.2"
     "@xmtp/content-type-reaction": "npm:2.0.2"
     "@xmtp/content-type-read-receipt": "npm:2.0.2"
     "@xmtp/content-type-remote-attachment": "npm:2.0.2"
     "@xmtp/content-type-reply": "npm:2.0.2"
     "@xmtp/content-type-text": "npm:2.0.2"
+    lodash: "npm:4.17.21"
     react-media-recorder-2: "npm:1.6.23"
     react-timer-hook: "npm:3.0.8"
   peerDependencies:

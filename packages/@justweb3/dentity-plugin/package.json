@@ -2,8 +2,7 @@
   "name": "@justweb3/dentity-plugin",
   "version": "0.1.0",
   "dependencies": {
-    "@dentity/ens-client": "^1.0.0",
-    "axios": "1.6.0"
+    "@dentity/ens-client": "^1.0.0"
   },
   "peerDependencies": {
     "@justweb3/widget": ">=0.0.0",
@@ -22,6 +21,6 @@
   "types": "./dist/index.esm.d.ts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JustaName-id/JustaName-sdk"
+    "url": "https://github.com/JustaLab-co/JustaName-sdk"
   }
 }

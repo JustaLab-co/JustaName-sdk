@@ -22,7 +22,7 @@
         "@nx/dependency-checks": [
           "error",
           {
-            "ignoredDependencies": ["dotenv"]
+            "ignoredDependencies": ["dotenv", "punycode"]
           }
         ]
       }

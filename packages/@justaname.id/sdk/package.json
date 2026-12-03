@@ -33,6 +33,6 @@
   "main": "./dist/index.cjs.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JustaName-id/JustaName-sdk"
+    "url": "https://github.com/JustaLab-co/JustaName-sdk"
   }
 }
